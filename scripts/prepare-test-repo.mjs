@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const source = join(root, '.test-output/extension-source');
 const bare = join(root, '.test-output/repo-server/SillyTavern-UncensoredAI.git');
-const files = ['manifest.json', 'index.js', 'provider.js', 'style.css', 'LICENSE', 'NOTICE', 'README.md', 'docs/compatibility.md'];
+const files = ['manifest.json', 'index.js', 'provider.js', 'domain.js', 'api.js', 'connection.js', 'ui.js', 'catalog.json', 'style.css', 'LICENSE', 'NOTICE', 'README.md', 'docs/compatibility.md'];
 const git = (...args) => execFileSync('git', args, { cwd: source, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
 mkdirSync(source, { recursive: true });

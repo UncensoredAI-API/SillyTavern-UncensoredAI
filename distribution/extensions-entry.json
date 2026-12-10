@@ -2,6 +2,6 @@
     "id": "SillyTavern-UncensoredAI",
     "type": "extension",
     "name": "UncensoredAI",
-    "description": "Add UncensoredAI to Chat Completion sources on SillyTavern 1.20.0+, with a setup helper for 1.19.1.",
+    "description": "Connect to UncensoredAI with saved profiles, model prices and limits, thinking controls, and balance lookup. Supports SillyTavern 1.19.1+.",
     "url": "https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI"
 }

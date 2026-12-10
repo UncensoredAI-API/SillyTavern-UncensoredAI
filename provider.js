@@ -2,7 +2,8 @@
 
 export const PROVIDER_ID = 'uncensoredai';
 export const PROVIDER_LABEL = 'UncensoredAI';
-export const API_ROOT = 'https://uncensoredai.click/v1';
+export const API_ROOT = 'https://api.uncensoredai.click/v1';
+export const CATALOG_URL = 'https://raw.githubusercontent.com/UncensoredAI-API/SillyTavern-UncensoredAI/main/catalog.json';
 export const DEFAULT_MODEL = 'DeepSeek_V4.1_Flash_1017_Fast_Uncensored';
 
 export const LINKS = {
@@ -31,8 +32,9 @@ export function createProviderDefinition() {
             ],
         },
         auth: { mode: 'bearer', required: true },
+        controls: { hide: ['reasoning_effort'], show: [] },
         documentationUrl: LINKS.documentation,
         supportUrl: LINKS.support,
-        note: 'Create an API key in your UncensoredAI dashboard. Choose that key, then click Connect to load your available models.',
+        note: 'For one-click setup, model details, balance, and Restore previous, open Extensions → UncensoredAI.',
     };
 }

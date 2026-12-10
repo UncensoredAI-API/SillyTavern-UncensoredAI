@@ -6,10 +6,10 @@ The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://git
 
 1. Keep `manifest.json` at the repository root. Confirm that `README.md`, `LICENSE`, `NOTICE`, and the support links are present.
 2. Exclude `.test-output`, API keys, local configuration, and any surrounding private application repository. The extension's `.gitignore` excludes test installations and their data.
-3. Run `npm run check` and `npm test`.
+3. Run `npm ci`, `npm run check`, and `npm test`.
 4. Install the public repository URL in the current SillyTavern release and a supporting staging build. Record the tested commits and results in `docs/verification.md`.
 5. Confirm that the GitHub Actions checks pass.
-6. Tag `v0.1.0` and publish the release after the installation checks pass.
+6. Tag the version matching `manifest.json` and publish the release after the installation checks pass. Version 0.2.0 uses tag `v0.2.0`.
 
 ## Request the official listing
 
@@ -30,5 +30,7 @@ The extension does not register function tools, so its entry has no `tool` flag.
 2. Test the current stable release and a supporting staging build.
 3. Update the verification record and README if behavior changes.
 4. Publish the changes and a matching tag.
+
+To update published prices, run `npm run catalog:update`. This reads the public website catalog. Review the resulting prices and independently check limits and native thinking choices against the website configuration reference; the script preserves those documented facts rather than inferring new capabilities.
 
 Keep the `uncensoredai` provider ID and the repository folder name stable. Saved SillyTavern connections refer to that identity.

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "updated_at": "2026-12-10T05:08:51.078Z",
+  "source": "https://uncensoredai.click/api/catalog",
+  "reference": "https://uncensoredai.click/docs#configuration",
+  "models": [
+    {
+      "id": "DeepSeek_V4.1_Flash_1017_Fast_Uncensored",
+      "name": "DeepSeek V4.1 Flash 1017 Fast",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "recommended_output_tokens": 4096,
+      "reasoning_efforts": [
+        "low",
+        "high"
+      ],
+      "vision": true,
+      "pricing": {
+        "input_per_million": 0.1755,
+        "cached_input_per_million": 0.036,
+        "output_per_million": 0.585
+      },
+      "pricing_tiers": []
+    },
+    {
+      "id": "DeepSeek_V4.1_Flash_1017_Uncensored",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "recommended_output_tokens": 4096,
+      "reasoning_efforts": [
+        "low",
+        "high"
+      ],
+      "vision": true,
+      "pricing": {
+        "input_per_million": 0.1755,
+        "cached_input_per_million": 0.031200000000000002,
+        "output_per_million": 0.585
+      },
+      "pricing_tiers": []
+    },
+    {
+      "id": "GLM_5.3_Flash_Uncensored",
+      "name": "GLM 5.3 Flash",
+      "context_window": 1048576,
+      "max_output_tokens": 131072,
+      "recommended_output_tokens": 4096,
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "vision": true,
+      "pricing": {
+        "input_per_million": 0.28,
+        "cached_input_per_million": 0.07692,
+        "output_per_million": 1.12014
+      },
+      "pricing_tiers": []
+    },
+    {
+      "id": "GLM_5.3_Uncensored",
+      "name": "GLM 5.3",
+      "context_window": 1048576,
+      "max_output_tokens": 131072,
+      "recommended_output_tokens": 4096,
+      "reasoning_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "vision": false,
+      "pricing": {
+        "input_per_million": 2.205,
+        "cached_input_per_million": 0.4725,
+        "output_per_million": 3.9689999999999994
+      },
+      "pricing_tiers": []
+    },
+    {
+      "id": "Gemma_4_26B_Uncensored",
+      "name": "Gemma 4 26B",
+      "context_window": 196608,
+      "max_output_tokens": 32768,
+      "recommended_output_tokens": 32768,
+      "reasoning_efforts": [],
+      "vision": true,
+      "pricing": {
+        "input_per_million": 0.09999999999999999,
+        "cached_input_per_million": 0.049999999999999996,
+        "output_per_million": 0.3
+      },
+      "pricing_tiers": []
+    },
+    {
+      "id": "Kimi-K3.1-Pro-Uncensored",
+      "name": "Kimi K3.1 Pro",
+      "context_window": 1048576,
+      "max_output_tokens": 32768,
+      "recommended_output_tokens": 16000,
+      "reasoning_efforts": [
+        "low",
+        "high"
+      ],
+      "vision": true,
+      "pricing": {
+        "input_per_million": 2.1399999999999997,
+        "cached_input_per_million": 0.21,
+        "output_per_million": 4.289999999999999
+      },
+      "pricing_tiers": []
+    },
+    {
+      "id": "Kimi-K3.1-Pro-Uncensored-Cyber",
+      "name": "Kimi K3.1 Pro Cyber",
+      "context_window": 1048576,
+      "max_output_tokens": 32768,
+      "recommended_output_tokens": 16000,
+      "reasoning_efforts": [
+        "low",
+        "high"
+      ],
+      "vision": true,
+      "pricing": {
+        "input_per_million": 3.71,
+        "cached_input_per_million": 0.35,
+        "output_per_million": 5.42
+      },
+      "pricing_tiers": []
+    },
+    {
+      "id": "MiMo_V2.6_Flash_Uncensored",
+      "name": "MiMo V2.6 Flash",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "recommended_output_tokens": 4096,
+      "reasoning_efforts": [],
+      "vision": true,
+      "pricing": {
+        "input_per_million": 0.6936,
+        "cached_input_per_million": 0.17688,
+        "output_per_million": 2.2498500000000003
+      },
+      "pricing_tiers": []
+    },
+    {
+      "id": "Qwen_4_35B_Uncensored",
+      "name": "Qwen 4 35B",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "recommended_output_tokens": 4096,
+      "reasoning_efforts": [],
+      "vision": false,
+      "pricing": {
+        "input_per_million": 0.075,
+        "cached_input_per_million": 0.009,
+        "output_per_million": 0.24
+      },
+      "pricing_tiers": []
+    }
+  ]
+}

@@ -4,20 +4,19 @@ Disclosure: this extension is maintained by UncensoredAI.
 
 Adds `UncensoredAI-API/SillyTavern-UncensoredAI` to `extensions.json` and regenerates `index.json`.
 
-On a build with Custom Providers API v1, the extension registers UncensoredAI in the Chat Completion Source list. On release 1.19.1, it provides a manual setup helper under Extensions. It uses the existing Custom connection and makes no core changes.
+Version 0.2.0 provides a one-click setup panel on SillyTavern release 1.19.1 and staging: paste a key, choose a model, and connect. Builds with Custom Providers API v1 also register UncensoredAI in the Chat Completion Source list. It uses the existing Custom connection without core changes, a server plugin, or Extras.
 
-The extension does not read or store API keys, connect automatically, or send HTTP requests. SillyTavern manages authentication and model discovery. There is no server plugin or Extras requirement.
+The panel preserves the prior connection and parameters, saves an UncensoredAI Connection Profile, shows published model prices and limits, applies optional recommended budgets, adapts native thinking choices, and queries account balance. Keys are saved through SillyTavern's native key store. The extension queries UncensoredAI models and balance on explicit actions and refreshes public model metadata from its repository.
 
 Validation:
 
-- [x] The public repository URL installs in SillyTavern release 1.19.1.
-- [x] The public repository URL installs in staging `c96a1d0`.
-- [x] The verification record names the tested commits and dates.
-- [x] Connect, model discovery, Test Message, and streaming chat pass with the local OpenAI-compatible fixture.
-- [x] Provider API v1 restores each connection's own key and clears the binding when its endpoint changes.
-- [x] Disable, enable, and reload checks leave one provider or helper.
-- [x] `generate_index_json.py` has been run, and the generated diff is included.
+- [x] Public Git URL installation verified on release 1.19.1 and staging.
+- [x] Live one-click setup and streamed chat verified on both builds.
+- [x] DeepSeek Fast Low and GLM Flash Max returned the requested short replies.
+- [x] Previous endpoint, key selection, and parameters restored on release; API switching and restoration checked on staging.
+- [x] Saved-key connection after reload, repeated setup, invalid-key handling, and live balance refresh verified.
+- [x] 27 behavior tests and syntax/catalog checks pass.
+- [x] Verification record names the tested commits and dates.
+- [x] `generate_index_json.py` has been run and the generated diff is included.
 
-License: AGPL-3.0-or-later. Support: https://uncensoredai.click/feedback.
-
-Browser tests use real SillyTavern installations and a local API fixture with dummy keys. No paid live model request was made. Full results: https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI/blob/main/docs/verification.md.
+License: AGPL-3.0-or-later. [Support](https://uncensoredai.click/feedback). [Full verification record](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI/blob/main/docs/verification.md).

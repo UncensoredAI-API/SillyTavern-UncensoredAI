@@ -2,36 +2,17 @@
 
 Use Node.js 20 or newer and Git. Run these commands from the extension directory.
 
-## Run the automated checks
+## Automated checks
 
 ```sh
+npm ci
 npm run check
 npm test
 ```
 
-The lifecycle tests cover activation without an automatic connection, duplicate hooks, disable and enable, the manual helper, clipboard failure, and the transition to the Provider API.
+The behavior tests use dummy values. They cover setup and rollback, saved-key reuse, restoration, model metadata, thinking adaptation, recommendations, and balance/account parsing without live credentials.
 
-## Start the local fixtures
-
-Prepare a Git repository containing only the extension's public runtime files and their documentation:
-
-```sh
-npm run test:prepare-repo
-```
-
-In separate terminals, start the Git server and API provider:
-
-```sh
-npm run test:git
-```
-
-```sh
-npm run test:provider
-```
-
-The Git server exposes one read-only repository on `127.0.0.1:18423`. It supports the shallow clones used by SillyTavern's installer. The API provider listens on `127.0.0.1:18422`, returns a fixed model list and response, and never forwards requests. All test installations and fixtures stay under `.test-output`.
-
-## Install SillyTavern
+## Local installations
 
 For staging:
 
@@ -42,40 +23,34 @@ cd .test-output/SillyTavern-staging
 node server.js --port 18420 --listen false --browserLaunchEnabled false
 ```
 
-For the release build, use another terminal from the extension directory:
+For release, run the same steps in another terminal using branch `release`, directory `.test-output/SillyTavern-release`, and port `18421`.
 
-```sh
-git clone --depth 1 --branch release https://github.com/SillyTavern/SillyTavern.git .test-output/SillyTavern-release
-npm ci --prefix .test-output/SillyTavern-release
-cd .test-output/SillyTavern-release
-node server.js --port 18421 --listen false --browserLaunchEnabled false
-```
+Open staging at `http://127.0.0.1:18420` and release at `http://localhost:18421`. Different hostnames prevent the two instances from overwriting each other's session cookies.
 
-Open staging at `http://127.0.0.1:18420` and release at `http://localhost:18421`. Use these different hostnames when testing both instances in the same browser profile. Cookies are shared across ports on one hostname, which can make two SillyTavern instances overwrite each other's sessions.
+Install `https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI` through **Extensions > Install extension** on each build. For an unpublished candidate, `npm run test:prepare-repo` and `npm run test:git` expose a read-only local Git fixture at `http://127.0.0.1:18423/SillyTavern-UncensoredAI.git`.
 
-## Test installation and connection
+## Live one-click flow
 
-1. Complete SillyTavern's local onboarding.
-2. Open **Extensions > Install extension**.
-3. Install `http://127.0.0.1:18423/SillyTavern-UncensoredAI.git` for the current user.
-4. On staging, confirm that **UncensoredAI** appears under **Chat Completion Source > Custom Providers**.
-5. On release 1.19.1, confirm that **Extensions > UncensoredAI** displays the manual setup helper.
-6. For connection tests, use `http://127.0.0.1:18422/v1` and the dummy key `uncensoredai-test-key`. On staging, the endpoint is under **Advanced**.
-7. Click **Connect**. Confirm that DeepSeek and GLM appear in the fetched model list.
-8. Select the DeepSeek model and click **Test Message**.
-9. Send a chat message. Confirm that the streamed response reads `UncensoredAI integration test passed.`.
-10. Refresh the page. Confirm that there is one registered provider or one helper.
+Use an authorized UncensoredAI test account in the local installations.
 
-The fixture keys are test strings, not real credentials. SillyTavern can ask for confirmation before sending them to the loopback HTTP endpoint.
+1. Note the existing API, model, endpoint, saved key selection, context, reply length, streaming state, and profile.
+2. Open **Extensions > UncensoredAI**. Confirm that model prices and limits load before connecting.
+3. Paste the key, select DeepSeek Fast and Low thinking, and click **Connect**.
+4. Confirm the successful panel status and native model selection. On Provider API v1, confirm the source is named UncensoredAI.
+5. Send a short chat prompt and verify a streamed model reply.
+6. Click **Refresh balance** and confirm the fund categories.
+7. Click **Restore previous**. Check the prior connection fields and parameters, then use its native Test Message if reachable.
+8. Reconnect, reload, and connect using the saved key with the input empty. Verify that another saved key or profile was not created.
+9. Confirm that Refresh balance after reload shows a paste-key hint. Paste the key and verify refresh succeeds.
+10. Enter a deliberately invalid value and connect. Verify the inline error and unchanged native key selection.
+11. Check GLM's Auto, Low, High, Max options and Gemma's disabled Auto. Check that Kimi's recommended reply budget is 16,000.
+12. Uncheck recommended settings, change native context and reply limits, and reconnect. Confirm the custom values remain.
+13. Disable and re-enable the extension, applying any required reload. Confirm one panel and, where supported, one provider entry.
 
-## Test key isolation on staging
+Keep account receipts in the ignored `.test-output` directory. Publish only the observed behavior and tested commits in [verification](verification.md).
 
-1. Connect UncensoredAI to the `/v1` fixture with `uncensoredai-test-key`.
-2. Switch to **Custom (OpenAI-compatible)**.
-3. Connect `http://127.0.0.1:18422/other/v1` with `other-provider-test-key`.
-4. Switch back to **UncensoredAI**. Confirm that the original root and key selection are restored.
-5. Send a Test Message.
-6. Change the UncensoredAI endpoint to the other root without choosing a key. Confirm that the key picker is unbound and Test Message is blocked.
-7. Inspect `http://127.0.0.1:18422/health`. The `/v1` requests must use the UncensoredAI test key. The `/other/v1` request must use the other key. The blocked request must not reach the fixture.
+## Controlled native Custom fixture
 
-To test disable and enable, apply each change and close SillyTavern's management dialog before reopening it for the next change. SillyTavern can reload the page after applying a toggle.
+`npm run test:provider` starts a loopback-only OpenAI-compatible fixture on port 18422. The API root `http://127.0.0.1:18422/v1` accepts `uncensoredai-test-key`; `/other/v1` accepts `other-provider-test-key`. It returns a fixed model list and streamed text and never forwards requests.
+
+Use this fixture through SillyTavern's native Custom connection to establish a previous configuration and verify restoration. The extension's one-click panel deliberately uses the canonical UncensoredAI endpoint, so it is tested live separately. Inspect `/health` for sanitized request records; the fixture identifies known dummy keys by label rather than recording raw credentials.

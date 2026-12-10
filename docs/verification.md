@@ -6,48 +6,46 @@ Verified on 2026-12-10 in Google Chrome on macOS, using Node.js 24.22.1.
 
 | Artifact | Version or commit |
 | --- | --- |
-| Extension | 0.1.0 |
+| Extension | 0.2.0 |
 | SillyTavern release | 1.19.1, `82b64a45c34facbc98ff4b9f33c067d3ccab6a17` |
 | SillyTavern staging | `c96a1d0c6a8fccf458591829146f9df4acea4d9f` |
-| Local Git installation fixture | `a6aafdce0e5df4807f9224a0594e493f4691de37` |
-| Public GitHub installation | `6f950496cfb69ff74db64480a7bfbce88f6b2c6b` |
 
-The tested staging build reports package version 1.19.1 and exposes Custom Providers API v1. It was tested as a staging commit, not as a released SillyTavern 1.20.0.
+The staging build reports package version 1.19.1 and exposes Custom Providers API v1. These results describe that commit rather than a released SillyTavern 1.20.0.
 
 ## Automated results
 
-`npm run check` passes for the runtime files and local fixture scripts. `npm test` passes all 7 lifecycle tests. The extension has no runtime package dependencies.
+`npm run check` passes JavaScript syntax, version consistency, and catalog checks. `npm test` passes 27 behavior tests covering connection setup, rollback, restoration, key reuse after reload and failure, model availability, published-price units, recommendations, native thinking choices, Advanced parameter preservation, balance parsing, request scope, and account-request behavior.
 
-## Browser results
+The release 1.19.1 Additional Parameters dialog creates some controls only when opened. A regression test reproduced the resulting setup failure, then passed after the bridge was corrected to use native settings when those controls are absent.
+
+## Live API and browser results
+
+Both installed SillyTavern builds were tested with an authorized real UncensoredAI account. Live account responses and local credentials remain in the ignored test directory.
 
 | Check | Result |
 | --- | --- |
-| Install with SillyTavern's Git URL dialog | Passed on release and staging, using the local read-only Git fixture |
-| Activate immediately after installation | Named provider on staging; helper on release |
-| Production defaults | Staging provider shows `https://uncensoredai.click/v1` and the DeepSeek model before test overrides |
-| Model discovery | Both builds load the fixture's two model IDs through SillyTavern |
-| Test Message | Both builds show the success notification |
-| Streamed chat | Both builds display `UncensoredAI integration test passed.` |
-| Switch between providers | Staging restores UncensoredAI's endpoint and its own selected key |
-| Change the endpoint without selecting a key | Staging clears the binding and blocks Test Message before any upstream request |
-| Disable and enable | Staging shows an unavailable provider while disabled and one provider after enabling and applying the reload |
-| Reload after Git installation | Staging retains one named provider; release retains one helper |
-| Manual helper | Public fields, support links, and copy feedback render in the release UI |
-| Clipboard denial | Automated test verifies the selectable-field fallback |
-| Plugin load errors after completed installation | No extension-specific errors observed |
+| One-click setup on release 1.19.1 | Passed; selected the saved key, canonical API root, and DeepSeek Fast model |
+| One-click setup with Provider API v1 | Passed; retained UncensoredAI as the named source |
+| Native model discovery | Both builds connected; account query returned nine model IDs |
+| Live streamed chat on release | DeepSeek Fast with Low thinking returned the requested `PLUGIN_OK` |
+| Live streamed chat on staging | GLM 5.3 Flash with Max thinking returned the requested `THINKING_OK` |
+| Direct API stream check | DeepSeek Fast returned content, stop reason, final usage, and `[DONE]` |
+| Recommended parameters | Native settings adopted 32,768 context, 4,096 reply tokens, and streaming |
+| Restore on release | Restored the previous fixture endpoint, key selection, 4,095 context, and 300 reply tokens; native Test Message passed |
+| Switch API and restore on staging | Returned to AI Horde, then reconnected to the named UncensoredAI source |
+| Reload and saved key | Connect succeeded without re-entering the key |
+| Repeated setup | One saved UncensoredAI key and two connection profiles remained on each build |
+| Invalid key | Inline access error; working native credential selection remained unchanged |
+| Balance refresh | Live available funds and fund categories rendered; reload without plaintext showed the paste-key hint |
+| Thinking choices | Gemma showed disabled Auto; GLM offered Auto, Low, High, Max |
+| Final desktop panel | Key, model facts, thinking, recommended-settings checkbox, actions, balance, and links rendered without wrapped action text |
 
-The fixture recorded 9 authorized requests: four model-list requests, three non-streaming Test Messages, and two streaming chat requests. The `/other/v1/models` request used the other provider's dummy key. All eight `/v1` requests used the UncensoredAI dummy key. No request from the unbound-endpoint check reached the fixture.
+Published catalog prices were read from the public website catalog; limits and reasoning profiles were checked against the website configuration reference. Price refresh from this repository falls back to the bundled catalog if unavailable.
 
-The completion requests preserved `max_tokens: 300`. Streaming requests used `stream: true`; the fixture sent content chunks, a stop reason, usage, and `[DONE]`.
+## Publication and scope
 
-The helper's browser copy action showed `Copied`. The automated test checks the exact values passed to the clipboard and the permission-denied fallback. Physical OS clipboard readback was not verified because the browser automation clipboard is separate from the webpage clipboard.
+The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI). Version 0.1.0 was installed through SillyTavern's public Git URL dialog on both builds; the 0.2.0 runtime was then tested in those installations. Release and public-source verification for 0.2.0 are recorded when publication completes.
 
-## Scope
+These checks verify the integration and named examples. They do not establish model quality, performance, or every model capability. A [draft official directory request](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is open; directory acceptance remains pending.
 
-The browser tests use real SillyTavern installations, the extension, and a controlled local OpenAI-compatible provider. They do not make paid model requests, verify production account access, or measure live model quality, latency, or capabilities.
-
-The source repository is published at https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI. On 2026-12-10, the public URL was installed through SillyTavern's Git URL dialog on both tested builds. Staging registered one UncensoredAI source, connected to the fixture, fetched its models, and passed Test Message. Release 1.19.1 loaded one manual setup helper. The installed runtime files matched the published source. GitHub Actions passed the syntax checks and all 7 tests for the public installation commit.
-
-A [draft official directory request](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is open. Directory acceptance and testing a released SillyTavern 1.20.0 remain pending.
-
-Reproduce the tests with [the local integration instructions](testing.md). Local installations and the request receipt are retained in `.test-output` and excluded from publication.
+Reproduce the checks with [the testing instructions](testing.md). Test installations, account receipts, and runtime data stay under `.test-output` and are excluded from publication.
