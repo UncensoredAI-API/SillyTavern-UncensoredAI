@@ -7,6 +7,7 @@ Verified on 2026-12-10 in Google Chrome on macOS, using Node.js 24.22.1.
 | Artifact | Version or commit |
 | --- | --- |
 | Extension | 0.2.0 |
+| Public runtime tested through native extension update | `6f51468b9b5343c8c3c2d63ab258166bc3db39d6` |
 | SillyTavern release | 1.19.1, `82b64a45c34facbc98ff4b9f33c067d3ccab6a17` |
 | SillyTavern staging | `c96a1d0c6a8fccf458591829146f9df4acea4d9f` |
 
@@ -39,12 +40,14 @@ Both installed SillyTavern builds were tested with an authorized real Uncensored
 | Balance refresh | Live available funds and fund categories rendered; reload without plaintext showed the paste-key hint |
 | Thinking choices | Gemma showed disabled Auto; GLM offered Auto, Low, High, Max |
 | Final desktop panel | Key, model facts, thinking, recommended-settings checkbox, actions, balance, and links rendered without wrapped action text |
+| Public GitHub update | Both builds updated through SillyTavern's extension manager to `6f51468`; installed runtime files matched the published source |
+| Public version after reload | Both builds connected using saved keys; staging disable and re-enable left one panel and one named source |
 
 Published catalog prices were read from the public website catalog; limits and reasoning profiles were checked against the website configuration reference. Price refresh from this repository falls back to the bundled catalog if unavailable.
 
 ## Publication and scope
 
-The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI). Version 0.1.0 was installed through SillyTavern's public Git URL dialog on both builds; the 0.2.0 runtime was then tested in those installations. Release and public-source verification for 0.2.0 are recorded when publication completes.
+The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI). Both builds were installed from its public Git URL and updated to 0.2.0 through the native extension manager. The public installations were clean at `6f51468`, and their runtime files matched the tested workspace. [GitHub Actions passed](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI/actions/runs/48477397838) for that commit. Subsequent publication-record changes do not change those runtime files.
 
 These checks verify the integration and named examples. They do not establish model quality, performance, or every model capability. A [draft official directory request](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is open; directory acceptance remains pending.
 
