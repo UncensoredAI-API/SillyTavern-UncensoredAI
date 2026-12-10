@@ -1,0 +1,10 @@
+UncensoredAI for SillyTavern
+Copyright (C) 2026 UncensoredAI contributors
+
+Adapted from the Custom Provider API integration pattern in
+SillyTavern/Extension-ProviderExample, licensed under GNU AGPL v3:
+https://github.com/SillyTavern/Extension-ProviderExample
+Reference commit: a4a3baeed272d34c7259546af2c0c125886bf147
+
+This extension is maintained by UncensoredAI. It is not an official
+SillyTavern integration or an endorsement by the SillyTavern team.

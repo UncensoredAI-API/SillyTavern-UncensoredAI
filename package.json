@@ -1,0 +1,14 @@
+{
+    "name": "sillytavern-uncensoredai",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "license": "AGPL-3.0-or-later",
+    "scripts": {
+        "check": "node --check index.js && node --check provider.js && node --check scripts/mock-provider.mjs && node --check scripts/prepare-test-repo.mjs && node --check scripts/serve-test-repo.mjs",
+        "test": "node --test tests/*.test.mjs",
+        "test:provider": "node scripts/mock-provider.mjs",
+        "test:prepare-repo": "node scripts/prepare-test-repo.mjs",
+        "test:git": "node scripts/serve-test-repo.mjs"
+    }
+}

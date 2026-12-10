@@ -1,0 +1,18 @@
+{
+    "display_name": "UncensoredAI",
+    "author": "UncensoredAI",
+    "version": "0.1.0",
+    "homePage": "https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI",
+    "js": "index.js",
+    "css": "style.css",
+    "loading_order": 100,
+    "minimum_client_version": "1.19.1",
+    "auto_update": true,
+    "hooks": {
+        "activate": "onActivate",
+        "enable": "onActivate",
+        "disable": "onDisable",
+        "delete": "onDisable",
+        "clean": "onDisable"
+    }
+}
