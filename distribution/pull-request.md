@@ -16,7 +16,7 @@ Validation:
 - [x] Connect, model discovery, Test Message, and streaming chat pass with the local OpenAI-compatible fixture.
 - [x] Provider API v1 restores each connection's own key and clears the binding when its endpoint changes.
 - [x] Disable, enable, and reload checks leave one provider or helper.
-- [ ] `generate_index_json.py` has been run, and the generated diff is included.
+- [x] `generate_index_json.py` has been run, and the generated diff is included.
 
 License: AGPL-3.0-or-later. Support: https://uncensoredai.click/feedback.
 

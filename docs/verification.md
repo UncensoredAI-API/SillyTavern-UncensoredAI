@@ -48,6 +48,6 @@ The browser tests use real SillyTavern installations, the extension, and a contr
 
 The source repository is published at https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI. On 2026-12-10, the public URL was installed through SillyTavern's Git URL dialog on both tested builds. Staging registered one UncensoredAI source, connected to the fixture, fetched its models, and passed Test Message. Release 1.19.1 loaded one manual setup helper. The installed runtime files matched the published source. GitHub Actions passed the syntax checks and all 7 tests for the public installation commit.
 
-Official directory submission, directory acceptance, and testing a released SillyTavern 1.20.0 remain pending.
+A [draft official directory request](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is open. Directory acceptance and testing a released SillyTavern 1.20.0 remain pending.
 
 Reproduce the tests with [the local integration instructions](testing.md). Local installations and the request receipt are retained in `.test-output` and excluded from publication.

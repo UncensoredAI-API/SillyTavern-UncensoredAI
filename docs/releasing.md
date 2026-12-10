@@ -1,6 +1,6 @@
 # Publish the extension and request a directory listing
 
-The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI). No directory listing has been submitted.
+The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI). A [draft directory request](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is open. It has not been merged, and the extension is not yet in the official directory.
 
 ## Publish a release
 
