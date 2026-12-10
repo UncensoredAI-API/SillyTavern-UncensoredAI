@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { API_ROOT, createProviderDefinition } from './provider.js';
+import { createProviderDefinition } from './provider.js';
 import { CUSTOM_FIELDS, CUSTOM_SELECTORS, PARAM_FIELDS, isOurEndpoint, uniqueProfileName } from './domain.js';
 
 export function createBridge(getContext, document, providerId, loadModules = () => Promise.all([import('/scripts/secrets.js'), import('/scripts/openai.js')])) {
@@ -120,7 +120,7 @@ export function createBridge(getContext, document, providerId, loadModules = () 
         },
         async connect() {
             const { openai } = await load();
-            if (openai.connectChatCompletion) await openai.connectChatCompletion();
+            if (ctx().mainApi === 'openai' && openai.connectChatCompletion) await openai.connectChatCompletion();
             else {
                 const button = ctx().CONNECT_API_MAP?.[await command('api')]?.button;
                 if (!button) throw new Error('The connection button is unavailable.');

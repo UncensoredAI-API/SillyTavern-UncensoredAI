@@ -113,3 +113,24 @@ test('legacy setup handles Additional Parameters before their dialog has been op
     assert.equal(settings.custom_include_headers, '');
     assert.equal(settings.custom_include_body, 'reasoning_effort: low');
 });
+
+test('a restored non-chat API reconnects through its own native handler', async () => {
+    let chatConnections = 0;
+    let nativeConnections = 0;
+    const ctx = {
+        mainApi: 'koboldhorde', onlineStatus: 'no_connection',
+        SlashCommandParser: { commands: { api: { callback: async () => 'koboldhorde' } } },
+        CONNECT_API_MAP: { koboldhorde: { button: '#horde_connect' } },
+    };
+    const button = {
+        click() { nativeConnections++; ctx.onlineStatus = 'Connected'; },
+        classList: { contains: () => false },
+    };
+    const bridge = createBridge(() => ctx, { querySelector: selector => selector === '#horde_connect' ? button : null }, null, async () => [
+        { SECRET_KEYS: { CUSTOM: 'api_key_custom' } },
+        { connectChatCompletion: async () => { chatConnections++; ctx.onlineStatus = 'Connected'; } },
+    ]);
+    await bridge.connect();
+    assert.equal(nativeConnections, 1);
+    assert.equal(chatConnections, 0);
+});

@@ -78,7 +78,7 @@ npm test
 
 There are no runtime package dependencies. Development dependencies are used by the tests only. Refresh published catalog prices with `npm run catalog:update`; review model limits and thinking support against the website documentation before releasing.
 
-See [test instructions](docs/testing.md), [verified results](docs/verification.md), and [publication steps](docs/releasing.md). The [official directory request](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is a draft and has not been accepted. You can install the Git URL above now.
+See [test instructions](docs/testing.md), [verified results](docs/verification.md), and [publication steps](docs/releasing.md). The [official directory submission](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is open. You can install the Git URL above while the listing is under review.
 
 ## License
 

@@ -1,6 +1,6 @@
 # Publish the extension and request a directory listing
 
-The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI). A [draft directory request](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is open. It has not been merged, and the extension is not yet in the official directory.
+The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI). A [directory submission](https://github.com/SillyTavern/SillyTavern-Content/pull/83) is open. It has not been merged, and the extension is not yet in the official directory.
 
 ## Publish a release
 
@@ -9,7 +9,7 @@ The source repository is [UncensoredAI-API/SillyTavern-UncensoredAI](https://git
 3. Run `npm ci`, `npm run check`, and `npm test`.
 4. Install the public repository URL in the current SillyTavern release and a supporting staging build. Record the tested commits and results in `docs/verification.md`.
 5. Confirm that the GitHub Actions checks pass.
-6. Tag the version matching `manifest.json` and publish the release after the installation checks pass. Version 0.2.0 uses tag `v0.2.0`.
+6. Tag the version matching `manifest.json` and publish the release after the installation checks pass. Version 0.2.1 uses tag `v0.2.1`.
 
 ## Request the official listing
 
@@ -20,7 +20,7 @@ Read the current [SillyTavern-Content submission requirements](https://github.co
 3. Append the object in `distribution/extensions-entry.json` to `extensions.json`.
 4. Run `python3 generate_index_json.py` in the content repository.
 5. Review the diff. It should add the extension record and its generated index entry.
-6. Open a draft pull request using `distribution/pull-request.md` as its description. Complete its validation checklist with actual results before requesting review.
+6. Open a pull request using `distribution/pull-request.md` as its description. Complete the checks before marking it ready for review.
 
 The extension does not register function tools, so its entry has no `tool` flag. Directory approval and review timing are controlled by the SillyTavern maintainers. The public repository URL can be used for installation before directory approval.
 

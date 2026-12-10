@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-10
+
+- Reconnect the restored API through its native connection handler, including APIs outside Chat Completion.
+
 ## 0.2.0 — 2026-12-10
 
 - Connect from one panel on SillyTavern 1.19.1 and Provider API v1 builds.
