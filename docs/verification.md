@@ -10,6 +10,7 @@ Verified on 2026-12-10 in Google Chrome on macOS, using Node.js 24.22.1.
 | SillyTavern release | 1.19.1, `82b64a45c34facbc98ff4b9f33c067d3ccab6a17` |
 | SillyTavern staging | `c96a1d0c6a8fccf458591829146f9df4acea4d9f` |
 | Local Git installation fixture | `a6aafdce0e5df4807f9224a0594e493f4691de37` |
+| Public GitHub installation | `6f950496cfb69ff74db64480a7bfbce88f6b2c6b` |
 
 The tested staging build reports package version 1.19.1 and exposes Custom Providers API v1. It was tested as a staging commit, not as a released SillyTavern 1.20.0.
 
@@ -45,6 +46,8 @@ The helper's browser copy action showed `Copied`. The automated test checks the 
 
 The browser tests use real SillyTavern installations, the extension, and a controlled local OpenAI-compatible provider. They do not make paid model requests, verify production account access, or measure live model quality, latency, or capabilities.
 
-The source repository is published at https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI. Public URL installation checks are in progress for this release. Official directory submission, directory acceptance, and testing a released SillyTavern 1.20.0 remain pending.
+The source repository is published at https://github.com/UncensoredAI-API/SillyTavern-UncensoredAI. On 2026-12-10, the public URL was installed through SillyTavern's Git URL dialog on both tested builds. Staging registered one UncensoredAI source, connected to the fixture, fetched its models, and passed Test Message. Release 1.19.1 loaded one manual setup helper. The installed runtime files matched the published source. GitHub Actions passed the syntax checks and all 7 tests for the public installation commit.
+
+Official directory submission, directory acceptance, and testing a released SillyTavern 1.20.0 remain pending.
 
 Reproduce the tests with [the local integration instructions](testing.md). Local installations and the request receipt are retained in `.test-output` and excluded from publication.
